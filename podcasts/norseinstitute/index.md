@@ -32,4 +32,4 @@ The following podcasts were recorded for educational purposes and are presented 
 
 Return to the <a href="https://www.norseinstitute.org/" target="blank">NORSE Institute</a>.
 <p>
-Return to the <a href="https://www.neuroccm.org/podcasts/">NeuroCCM</a>.
+Return to the <a href="/podcasts/">NeuroCCM</a>.
