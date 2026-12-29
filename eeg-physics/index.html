@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EEG physics for residents</title>
+<meta name="description" content="An interactive course on the physics of scalp EEG for neurology residents with no physics background. Eight short lessons let you drag a current source inside a head, switch reference electrodes, thin the skull, alias a scalp map and unblur it, each with a prediction question and a clinical link. Ends with practice cases and a reading checklist. Peach and white pages with red and blue voltage maps; an EEG simulator, explainer or tutorial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1b1214);--ink:light-dark(#2a1216,#f7e9e4);--soft:light-dark(#6b4a4c,#cbb0aa);
+--peach:light-dark(#f8cdb8,#4b2722);--tint:light-dark(#fdeee6,#2a1b1c);--line:light-dark(#e2c3b6,#573a37);
+--neg:light-dark(#1f4fd8,#7ea0ff);--pos:light-dark(#cf2e26,#ff7a6b);--mid:light-dark(#fffaf7,#2c2124);
+--bone:light-dark(#efe0bd,#a8966c);--csf:light-dark(#9fd3dc,#3f7f8a);--skin:light-dark(#eaa88c,#8a5243);--btn:light-dark(#1f4fd8,#7ea0ff);--onbtn:light-dark(#fff,#14101a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2{font-stretch:112%;font-weight:650;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(27px,3.4vw,40px);max-width:24ch}
+h3{font-size:18px;margin:0 0 6px;font-weight:650}p{margin:0 0 12px;max-width:66ch}.lead{font-size:18.5px;margin-top:14px}
+a{color:inherit;text-underline-offset:3px}
+.hero{background:var(--peach);padding-block:clamp(24px,3vw,44px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:center}
+canvas{display:block;width:100%;touch-action:pan-y}
+#head{cursor:grab;max-width:600px;margin:auto}#refmap{cursor:grab}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding-inline:max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;padding:13px 14px;text-decoration:none;font-size:15px;font-weight:550}nav a:hover{background:var(--tint)}nav a:first-child{margin-left:-14px}
+.lesson:nth-of-type(odd){background:var(--tint)}
+.tool{margin-block:22px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:clamp(16px,2.4vw,32px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,4vw,56px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctl{display:flex;flex-direction:column;gap:14px}
+label,.lab{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px}label output{font-weight:500;color:var(--soft);text-align:right}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--btn);cursor:pointer}
+button{font:inherit;font-size:15px;color:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 13px;text-align:left}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.say{margin:0;font-size:16px;border-top:1px solid var(--line);padding-top:12px}.say b{font-size:21px;font-weight:650}
+.ask{margin-top:22px;max-width:820px}.ask .q{font-weight:650;font-size:18px;margin-bottom:10px}
+.fb{margin:10px 0 0}.fb:empty{display:none}button.ok{border:2px solid var(--btn);font-weight:650}button.no{opacity:.62;text-decoration:line-through}
+figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:6px}
+.cap{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px}td,th{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.bars{display:grid;gap:7px;font-size:15px}.bars div{display:grid;grid-template-columns:150px 1fr 66px;gap:10px;align-items:center}.bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--neg);min-width:2px}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.case{padding-block:22px;border-top:1px solid var(--line)}.case:last-of-type{border-bottom:1px solid var(--line)}
+.check{background:var(--peach)}.check ol{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.check li b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;margin:22px 0 0}dt{font-weight:650}dd{margin:0}
+.notes{font-size:15.5px}.notes li{margin-bottom:9px;max-width:80ch}
+.big{font-size:clamp(34px,5vw,56px);font-weight:650;font-stretch:112%;line-height:1.1}
+@media(max-width:860px){.hero .in,.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.two,.check ol,dl{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three figure{max-width:320px;margin:auto;width:100%}.bars div{grid-template-columns:112px 1fr 60px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}.stack th{font-size:18px}}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<div><h1>What an EEG electrode can and cannot see</h1>
+<p class="lead">The physics of scalp EEG for neurology residents. No equations needed: you learn it by moving things and watching the voltage change.</p>
+<p>Drag the arrow anywhere in the brain. It stands for a patch of active cortex. The coloured rim shows the voltage that reaches the scalp.</p>
+<div class="ctl">
+<div class="seg" id="heroSet" role="group" aria-label="Example sources"><button data-a="-35" data-d="6" data-t="0">Top of a gyrus</button><button data-a="-35" data-d="14" data-t="90">Wall of a sulcus</button><button data-a="-20" data-d="50" data-t="0">Deep source</button></div>
+<div><label for="hd">Depth below brain surface <output id="hdO"></output></label><input type="range" id="hd" min="3" max="65" value="6"></div>
+<div><label for="ht">Direction of the arrow <output id="htO"></output></label><input type="range" id="ht" min="0" max="180" step="5" value="0"></div>
+</div></div>
+<figure><canvas id="head" role="img" aria-label="Cross-section of a head with a movable current source and the resulting scalp voltage"></canvas>
+<figcaption id="headSay" aria-live="polite"></figcaption></figure>
+</div></header>
+
+<nav aria-label="Lessons"><a href="#dipole">Source</a><a href="#sheet">Size</a><a href="#skull">Skull</a><a href="#reference">Reference</a><a href="#sampling">Spacing</a><a href="#inverse">Location</a><a href="#unblur">Unblurring</a><a href="#synchrony">Synchrony</a><a href="#cases">Cases</a><a href="#checklist">Checklist</a><a href="#words">Glossary</a></nav>
+
+<main>
+<section class="band lesson" id="dipole"><div class="in">
+<h2>A synapse turns a neuron into a tiny battery</h2>
+<p class="lead">EEG mostly records synaptic currents, not action potentials. When a synapse opens at one end of a pyramidal cell, charge flows in there and leaks back out at the other end. One end of the cell looks negative from outside, the other positive. That pair is a <b>dipole</b>.</p>
+<div class="ask" data-q="0"></div>
+<div class="tool"><canvas id="neuron" role="img" aria-label="Pyramidal neuron below a scalp electrode, with current flow and the resulting trace"></canvas>
+<div class="ctl"><span class="lab">Type of synapse</span><div class="seg" id="syn"><button data-v="1" aria-pressed="true">Excitatory</button><button data-v="-1" aria-pressed="false">Inhibitory</button></div>
+<span class="lab">Where it lands</span><div class="seg" id="loc"><button data-v="1" aria-pressed="true">Top of the cell, near the surface</button><button data-v="-1" aria-pressed="false">Near the cell body, deep</button></div>
+<p class="say" id="neuronSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>Pyramidal cells stand side by side like trees in a forest, so their tiny batteries line up and add. Cells that branch in all directions cancel themselves out and stay invisible.</p></div>
+<div><h3>At the reading station</h3><p>By convention, negative is drawn upward. Most epileptiform spikes are negative at the surface, which fits strong excitation of superficial dendrites. But the scalp shows only the sum: a positive wave could be deep excitation or superficial inhibition, and the trace alone cannot tell you which.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="sheet"><div class="in">
+<h2>The scalp hears a crowd, never a single voice</h2>
+<p class="lead">One electrode averages an estimated 100 million to 1 billion neurons. To rise above the background, a large area of cortex has to act at the same moment, facing the same way.</p>
+<div class="ask" data-q="1"></div>
+<div class="tool"><div><canvas id="patch" role="img" aria-label="Active cortical area drawn to scale and the scalp trace it produces"></canvas></div>
+<div class="ctl"><div><label for="pa">Active cortex <output id="paO"></output></label><input type="range" id="pa" min="1" max="30" value="4"></div>
+<div><label for="ps">Firing together <output id="psO"></output></label><input type="range" id="ps" min="0" max="100" value="100"></div>
+<span class="lab">Where on the fold</span><div class="seg" id="fold"><button data-v="crown" aria-pressed="true">Gyral crown</button><button data-v="wall" aria-pressed="false">One sulcal wall</button><button data-v="both" aria-pressed="false">Both walls</button></div>
+<span class="lab">Recording</span><div class="seg" id="avg"><button data-v="1" aria-pressed="true">Single event</button><button data-v="100" aria-pressed="false">Average of 100</button></div>
+<p class="say" id="patchSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>Synchronous cells add directly. Unsynchronised cells partly cancel, so doubling them barely helps. Opposite walls of a sulcus point at each other and cancel almost completely, even when both are firing hard.</p></div>
+<div><h3>At the reading station</h3><p>In simultaneous scalp and intracranial recordings, spikes covering less than 6 cm² of cortex were never seen on the scalp, and 90% of those above 10 cm² were (<a href="https://doi.org/10.1111/j.1528-1167.2005.11404.x">Tao 2005</a>). A clean scalp EEG does not mean quiet cortex. Averaging many repeats is why evoked potentials can show much smaller sources.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="skull"><div class="in">
+<h2>The skull works like frosted glass</h2>
+<p class="lead">Bone conducts electricity far worse than brain. Current arriving at the skull spreads sideways, so a sharp voltage peak on the cortex becomes a low, wide hill on the scalp. This spread through tissue is <b>volume conduction</b>.</p>
+<div class="ask" data-q="2"></div>
+<div class="tool"><canvas id="blur" role="img" aria-label="Voltage along the cortex and along the scalp for two sources"></canvas>
+<div class="ctl"><div><label for="bs">Distance between sources <output id="bsO"></output></label><input type="range" id="bs" min="1" max="10" step="0.5" value="4"></div>
+<div><label for="br">Skull resistance <output id="brO"></output></label><input type="range" id="br" min="1" max="80" value="50"></div>
+<div class="seg" id="bone"><button data-v="50">Normal skull</button><button data-v="1">No skull</button></div>
+<p class="say" id="blurSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>Fluid carries current well, so CSF spreads it sideways. Bone holds it back. The skull is itself layered: the spongy middle contains fluid and conducts better than the hard plates around it. That is why a CT or MRI outline alone cannot undo the blur. You would also need that patient's own resistances.</p></div>
+<div><h3>At the reading station</h3><p>After a craniotomy, the EEG near the defect looks taller and sharper. This <b>breach rhythm</b> can mimic epileptiform discharges, and it has no link to epilepsy in itself (<a href="https://doi.org/10.1016/j.clinph.2011.07.024">Brigo 2011</a>). Ask about surgery before calling focal sharp activity abnormal. Real breaches enhance less than this slider suggests, because only a small window of bone is missing.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="reference"><div class="in">
+<h2>Every channel is a subtraction</h2>
+<p class="lead">Voltage is like height: it only means something compared with somewhere else. An EEG amplifier always reports <b>electrode 1 minus electrode 2</b>. If electrode 2 sits near the source, its activity appears, upside down, in every channel.</p>
+<div class="ask" data-q="3"></div>
+<div class="tool"><div><div class="two" style="gap:14px"><canvas id="refmap" role="img" aria-label="Scalp voltage map with a movable source"></canvas><canvas id="reftr" role="img" aria-label="EEG channels in the chosen montage"></canvas></div><p class="cap">Drag the ringed dot to move the spike. Blue is negative, red is positive. In the traces, negative is up.</p></div>
+<div class="ctl"><span class="lab">Compare each electrode with</span><div class="seg" id="ref"><button data-v="inf" aria-pressed="false">True zero (simulation only)</button><button data-v="A1" aria-pressed="true">Left ear</button><button data-v="link" aria-pressed="false">Linked ears</button><button data-v="Cz" aria-pressed="false">Cz</button><button data-v="avg" aria-pressed="false">Average of 19</button><button data-v="bip" aria-pressed="false">Its neighbour (bipolar)</button></div>
+<div id="ears" hidden><label for="z1">Left ear contact <output id="z1O"></output></label><input type="range" id="z1" min="1" max="30" value="3"><label for="z2">Right ear contact <output id="z2O"></output></label><input type="range" id="z2" min="1" max="30" value="30"></div>
+<p class="say" id="refSay" aria-live="polite"></p></div></div>
+<h3>How far each reference is from true zero, for this spike</h3><div class="bars" id="refbars"></div>
+<div class="two" style="margin-top:26px"><div><h3>The idea</h3><p>Changing the reference moves the whole map up or down by one number. The hills and valleys keep their shape and only the zero line shifts. No spot on the body is electrically silent, and a toe is no better than the neck: it is the same point electrically, with more ECG added.</p><p>Physically linked ears drift toward whichever ear has the better contact. An average reference is a fair estimate of zero when many electrodes cover the head evenly, ideally 64 to 128 or more.</p></div>
+<div><h3>At the reading station</h3><p>If a spike seems to be everywhere at once, suspect the reference. Look at the same second in a bipolar chain and find the <b>phase reversal</b>: two neighbouring channels pointing opposite ways, sharing the electrode nearest the peak. Bipolar has its own blind spot. When two neighbours see the same voltage they subtract to nearly nothing, so a broad field can look falsely flat.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="sampling"><div class="in">
+<h2>Electrodes too far apart invent patterns</h2>
+<p class="lead">In films, a fast wheel can seem to turn slowly backward because the camera misses what happens between frames. Electrodes do the same in space. Too few of them turn a fine pattern into a broad one that does not exist. This is <b>aliasing</b>.</p>
+<div class="ask" data-q="4"></div>
+<div class="tool"><canvas id="alias" role="img" aria-label="A true voltage pattern, the electrodes sampling it, and the pattern they reconstruct"></canvas>
+<div class="ctl"><div><label for="al">Pattern repeats every <output id="alO"></output></label><input type="range" id="al" min="2" max="20" step="0.5" value="5"></div>
+<div><label for="as">Electrodes every <output id="asO"></output></label><input type="range" id="as" min="1.5" max="8" step="0.1" value="6.5"></div>
+<div class="seg" id="arr"><button data-v="6.5">10-20 cap</button><button data-v="3.5">64 channels</button><button data-v="2.7">128 channels</button></div>
+<span class="lab">Measured</span><div class="seg" id="bonein"><button data-v="0" aria-pressed="true">On the cortex</button><button data-v="1" aria-pressed="false">On the scalp, through bone</button></div>
+<p class="say" id="aliasSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>You need more than two electrodes for each repeat of the pattern. That is the <b>Nyquist limit</b>, the same rule that sets the sampling rate in time. Once a false pattern is recorded, no software can remove it, because the missing information was never captured.</p><p>Here the skull helps. It erases most fine patterns before they reach the electrodes, so about 3 cm spacing is enough on the scalp, though it would be far too coarse on the cortex.</p></div>
+<div><h3>At the reading station</h3><p>Standard 10-20 electrodes sit 6 to 7 cm apart. The smooth colours on a brain map from 19 channels are mostly the computer's guess between those points. Read the traces first, and treat the map as a sketch.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="inverse"><div class="in">
+<h2>One scalp map has endless possible sources</h2>
+<p class="lead">Going from a source to a scalp map has one answer. Going back does not. It is like guessing an object from its shadow: a small object near the lamp and a large one near the wall can cast the same shape. This is the <b>inverse problem</b>.</p>
+<div class="ask" data-q="5"></div>
+<div class="tool"><div class="two" style="gap:14px"><canvas id="invh" role="img" aria-label="Head section showing the possible source"></canvas><canvas id="invs" role="img" aria-label="Scalp voltage, unchanged for every source"></canvas></div>
+<div class="ctl"><div><label for="iv">Move the explanation outward <output id="ivO"></output></label><input type="range" id="iv" min="0" max="100" value="0"></div>
+<p class="say" id="invSay" aria-live="polite"></p></div></div>
+<div class="tool"><div><p class="big" id="combo"></p><p id="comboSay"></p></div>
+<div class="ctl"><div><label for="vx">Possible locations <output id="vxO"></output></label><input type="range" id="vx" min="100" max="2000" step="20" value="1400"></div>
+<div><label for="nd">Dipoles in the model <output id="ndO"></output></label><input type="range" id="nd" min="1" max="20" value="20"></div></div></div>
+<div class="two"><div><h3>The idea</h3><p>Software picks one answer by adding assumptions: how many sources, how deep, on which surface, how smooth. The result is only as good as those assumptions. A high goodness of fit says the answer is possible. It does not say it is true.</p></div>
+<div><h3>At the reading station</h3><p>A single dipole is reasonable when anatomy supports one small source, such as the early cortical response to median nerve stimulation. For alpha rhythm or a widespread discharge, the fitted dipole is a centre of gravity, and it can land in tissue that is doing nothing. Check it against semiology, MRI and, when it matters, intracranial recording.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="unblur"><div class="in">
+<h2>You can sharpen the scalp without guessing the source</h2>
+<p class="lead">Instead of asking where the source is, ask which electrodes differ most from their neighbours. Subtracting the neighbours' average from each electrode removes whatever they share: the reference, and broad fields from far away. This is the <b>surface Laplacian</b>.</p>
+<div class="ask" data-q="6"></div>
+<div class="tool"><div><div class="three"><figure><canvas id="m0" role="img" aria-label="Voltage on the cortex"></canvas><figcaption>On the cortex, which you never see</figcaption></figure><figure><canvas id="m1" role="img" aria-label="Scalp voltage"></canvas><figcaption>Scalp voltage</figcaption></figure><figure><canvas id="m2" role="img" aria-label="Surface Laplacian"></canvas><figcaption>Surface Laplacian</figcaption></figure></div></div>
+<div class="ctl"><div><label for="lo">Added by the reference <output id="loO"></output></label><input type="range" id="lo" min="-40" max="40" step="2" value="0"></div>
+<div><label for="ld">Deep, broad source <output id="ldO"></output></label><input type="range" id="ld" min="0" max="300" step="10" value="150"></div>
+<div><label for="ln">Electrode noise <output id="lnO"></output></label><input type="range" id="ln" min="0" max="2" step="0.1" value="0"></div>
+<p class="say" id="lapSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>The Laplacian favours features a few centimetres across. It drops what is broader, which is mostly blur, and the skull has already removed what is finer. With dense arrays it can resolve detail of about 2 to 3 cm. A related method, <b>dura imaging</b>, uses a head model to estimate the voltage just inside the skull.</p></div>
+<div><h3>At the reading station</h3><p>Sharpening has costs. It magnifies electrode noise, needs dense, clean recordings, and is weak at the edge of the cap. It also hides real activity that is deep or widespread, so a source missing from a Laplacian map is not absent. Read it beside the ordinary voltage, not in place of it.</p></div></div>
+<h3 style="margin-top:34px">What each method is good at</h3>
+<table class="stack"><thead><tr><th>Method</th><th>Sees best</th><th>Effect of the skull</th><th>Needs a reference</th></tr></thead><tbody>
+<tr><th>Scalp EEG</th><td data-l="Sees best">Gyral crowns and sulcal walls, but blurred together</td><td data-l="Effect of the skull">Strong blur and loss of voltage</td><td data-l="Needs a reference">Yes, and the choice changes the picture</td></tr>
+<tr><th>MEG</th><td data-l="Sees best">Sulcal walls. Nearly blind to sources pointing straight out, and weak for deep ones</td><td data-l="Effect of the skull">Very little, though distance still blurs</td><td data-l="Needs a reference">No</td></tr>
+<tr><th>Laplacian EEG</th><td data-l="Sees best">Superficial gyral crowns under the electrode</td><td data-l="Effect of the skull">Partly undone</td><td data-l="Needs a reference">No, it cancels</td></tr></tbody></table>
+</div></section>
+
+<section class="band lesson" id="synchrony"><div class="in">
+<h2>A flatter EEG does not mean a quieter brain</h2>
+<p class="lead">Think of a stadium. When everyone chants together you hear it from the street. When each section sings its own song, just as loudly, the street hears a murmur. "Desynchronised" EEG is often the second case.</p>
+<div class="ask" data-q="7"></div>
+<div class="tool"><div class="two" style="gap:14px"><canvas id="syncmap" role="img" aria-label="Patches of cortex oscillating, seen from above"></canvas><canvas id="synctr" role="img" aria-label="Scalp voltage and Laplacian at the vertex"></canvas></div>
+<div class="ctl"><div><label for="sl">Groups that move together <output id="slO"></output></label><input type="range" id="sl" min="0" max="5" value="0"></div>
+<div class="seg"><button id="play" aria-pressed="true">Pause</button></div>
+<p class="say" id="syncSay" aria-live="polite"></p></div></div>
+<div class="two"><div><h3>The idea</h3><p>Every patch here keeps the same strength at every setting. Only the size of the groups in step changes. The scalp favours large groups, so its voltage falls as groups shrink. The Laplacian listens locally. It is weakest when everything moves together and strongest for groups of middle size.</p></div>
+<div><h3>At the reading station</h3><p>When alpha drops on eye opening, the cortex has not switched off. It has moved from wide agreement to smaller working groups. Be careful with the word "pacemaker" too: the thalamus helps drive rhythms such as sleep spindles, but scalp rhythms emerge from two-way traffic between thalamus and cortex and across the cortex, not from one master clock.</p></div></div>
+</div></section>
+
+<section class="band lesson" id="cases"><div class="in">
+<h2>Five consults to try</h2><p class="lead">Each one turns on a principle above. Choose before you read the explanation. These are teaching vignettes, not real patients.</p>
+<div id="caselist" style="margin-top:24px"></div><p id="score" aria-live="polite"></p>
+</div></section>
+
+<section class="band check" id="checklist"><div class="in"><h2>Four questions before you sign the report</h2>
+<ol><li><b>What is this electrode being compared with?</b>Every channel is a subtraction. Change the montage and see what survives.</li>
+<li><b>Are there enough electrodes for this claim?</b>Nineteen channels cannot support fine detail on a map.</li>
+<li><b>How much cortex must be involved?</b>If you see it on the scalp, think of a sheet of 6 to 10 cm² or more, not a point.</li>
+<li><b>Is this location measured or assumed?</b>A dipole is one possible answer. Say what else supports it.</li></ol></div></section>
+
+<section class="band" id="words"><div class="in"><h2>Physics words in plain language</h2>
+<dl><div><dt>Voltage (potential difference)</dt><dd>The electrical push between two points, like a difference in height.</dd></div>
+<div><dt>Dipole</dt><dd>A negative end and a positive end close together. A tiny battery with a direction.</dd></div>
+<div><dt>Radial and tangential</dt><dd>Pointing straight out at the scalp (gyral crown), or running alongside it (sulcal wall).</dd></div>
+<div><dt>Conductivity</dt><dd>How easily current flows through a tissue. CSF is high, bone is low.</dd></div>
+<div><dt>Volume conduction</dt><dd>The instant spread of current through the head from the source to every electrode.</dd></div>
+<div><dt>Spatial frequency</dt><dd>How fine a pattern is across the scalp. High means fine detail, low means broad.</dd></div>
+<div><dt>Aliasing</dt><dd>A false broad pattern made by sampling a fine one too sparsely.</dd></div>
+<div><dt>Forward and inverse problem</dt><dd>Forward: predict the scalp from the source, one answer. Inverse: guess the source from the scalp, many answers.</dd></div></dl></div></section>
+
+<footer class="band lesson notes" style="background:var(--tint)"><div class="in"><h2 style="font-size:26px">How the simulations work, and their limits</h2>
+<ul style="padding-left:20px">
+<li>Voltages are computed, not drawn. The head is four nested spheres: brain 8.0 cm, CSF 8.1, skull 8.6 and scalp 9.2 cm in radius. Brain and scalp conduct at 0.33 S/m and CSF at 1.79 S/m.</li>
+<li>The skull is set 50 times more resistive than brain, the average in a review of published measurements (<a href="https://doi.org/10.1007/s10548-019-00710-2">McCann 2019</a>). Many textbooks use 80. Lesson three lets you try the range.</li>
+<li>Real heads are not spheres, and real cortex is folded. Trust the patterns here, not the exact microvolts. In the lesson on size, source strength is set to an assumed net 0.1 nAm/mm², below the 0.16 to 0.77 measured in human cortex (<a href="https://doi.org/10.1016/j.neuroimage.2015.02.003">Murakami 2015</a>), to allow for folding. Background is set at 10 µV.</li>
+<li>In the inverse lesson, all the sources shown give mathematically identical scalp voltages in this head model.</li>
+<li>Array spacing and the band-pass view of the Laplacian follow <a href="https://doi.org/10.1007/BF01186911">Srinivasan 1996</a>. The 64-channel spacing is approximate.</li>
+<li>Papers were found through PubMed. This page is for teaching and is not a diagnostic tool.</li></ul></div></footer>
+</main>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
