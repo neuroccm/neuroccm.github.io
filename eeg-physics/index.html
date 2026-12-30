@@ -46,6 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:15.5px}td,th{text-align:left
 .check{background:var(--peach)}.check ol{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.check li b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;margin:22px 0 0}dt{font-weight:650}dd{margin:0}
 .notes{font-size:15.5px}.notes li{margin-bottom:9px;max-width:80ch}
+.refs{list-style:none;padding:0;margin:10px 0 0}.refs li{padding-left:24px;text-indent:-24px;overflow-wrap:anywhere}
 .big{font-size:clamp(34px,5vw,56px);font-weight:650;font-stretch:112%;line-height:1.1}
 @media(max-width:860px){.hero .in,.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.two,.check ol,dl{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three figure{max-width:320px;margin:auto;width:100%}.bars div{grid-template-columns:112px 1fr 60px}
@@ -65,7 +66,7 @@ dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;marg
 <figcaption id="headSay" aria-live="polite"></figcaption></figure>
 </div></header>
 
-<nav aria-label="Lessons"><a href="#dipole">Source</a><a href="#sheet">Size</a><a href="#skull">Skull</a><a href="#reference">Reference</a><a href="#sampling">Spacing</a><a href="#inverse">Location</a><a href="#unblur">Unblurring</a><a href="#synchrony">Synchrony</a><a href="#cases">Cases</a><a href="#checklist">Checklist</a><a href="#words">Glossary</a></nav>
+<nav aria-label="Lessons"><a href="#dipole">Source</a><a href="#sheet">Size</a><a href="#skull">Skull</a><a href="#reference">Reference</a><a href="#sampling">Spacing</a><a href="#inverse">Location</a><a href="#unblur">Unblurring</a><a href="#synchrony">Synchrony</a><a href="#cases">Cases</a><a href="#checklist">Checklist</a><a href="#words">Glossary</a><a href="#refs">References</a></nav>
 
 <main>
 <section class="band lesson" id="dipole"><div class="in">
@@ -206,6 +207,18 @@ dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;marg
 <li>Real heads are not spheres, and real cortex is folded. Trust the patterns here, not the exact microvolts. In the lesson on size, source strength is set to an assumed net 0.1 nAm/mm², below the 0.16 to 0.77 measured in human cortex (<a href="https://doi.org/10.1016/j.neuroimage.2015.02.003">Murakami 2015</a>), to allow for folding. Background is set at 10 µV.</li>
 <li>In the inverse lesson, all the sources shown give mathematically identical scalp voltages in this head model.</li>
 <li>Array spacing and the band-pass view of the Laplacian follow <a href="https://doi.org/10.1007/BF01186911">Srinivasan 1996</a>. The 64-channel spacing is approximate.</li>
-<li>Papers were found through PubMed. This page is for teaching and is not a diagnostic tool.</li></ul></div></footer>
+<li>Papers were found through PubMed and are listed in full below. This page is for teaching and is not a diagnostic tool.</li></ul>
+<h2 id="refs" style="font-size:26px;margin-top:40px">References</h2>
+<h3 style="margin-top:18px">Textbook</h3>
+<ul class="refs"><li>Nunez PL, Srinivasan R. <i>Electric Fields of the Brain: The Neurophysics of EEG</i>. 2nd ed. Oxford University Press; 2006. ISBN 978-0-19-505038-7. <a href="https://doi.org/10.1093/acprof:oso/9780195050387.001.0001">doi:10.1093/acprof:oso/9780195050387.001.0001</a></li></ul>
+<p>The standard textbook on how currents in the brain produce the scalp EEG, for readers who want the full physics behind these lessons.</p>
+<h3 style="margin-top:24px">Papers cited on this page</h3>
+<ul class="refs">
+<li>Brigo F, Cicero R, Fiaschi A, Bongiovanni LG. The breach rhythm. <i>Clin Neurophysiol</i>. 2011;122(11):2116-2120. <a href="https://doi.org/10.1016/j.clinph.2011.07.024">doi:10.1016/j.clinph.2011.07.024</a></li>
+<li>McCann H, Pisano G, Beltrachini L. Variation in reported human head tissue electrical conductivity values. <i>Brain Topogr</i>. 2019;32(5):825-858. <a href="https://doi.org/10.1007/s10548-019-00710-2">doi:10.1007/s10548-019-00710-2</a>. Published correction appears in <i>Brain Topogr</i>. 2021;34(1):110-115. <a href="https://doi.org/10.1007/s10548-020-00807-z">doi:10.1007/s10548-020-00807-z</a></li>
+<li>Murakami S, Okada Y. Invariance in current dipole moment density across brain structures and species: physiological constraint for neuroimaging. <i>Neuroimage</i>. 2015;111:49-58. <a href="https://doi.org/10.1016/j.neuroimage.2015.02.003">doi:10.1016/j.neuroimage.2015.02.003</a></li>
+<li>Srinivasan R, Nunez PL, Tucker DM, Silberstein RB, Cadusch PJ. Spatial sampling and filtering of EEG with spline Laplacians to estimate cortical potentials. <i>Brain Topogr</i>. 1996;8(4):355-366. <a href="https://doi.org/10.1007/BF01186911">doi:10.1007/BF01186911</a></li>
+<li>Tao JX, Ray A, Hawes-Ebersole S, Ebersole JS. Intracranial EEG substrates of scalp EEG interictal spikes. <i>Epilepsia</i>. 2005;46(5):669-676. <a href="https://doi.org/10.1111/j.1528-1167.2005.11404.x">doi:10.1111/j.1528-1167.2005.11404.x</a></li>
+</ul></div></footer>
 </main>
 <script src="engine.js"></script><script src="app.js"></script></body></html>
