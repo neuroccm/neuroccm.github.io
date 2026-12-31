@@ -4,7 +4,20 @@
       <p class="lab-viz-kicker">Interactive Science &amp; QI Figures</p>
       <h2 id="lab-viz-heading" class="lab-viz-title">Translational Stroke AI &amp; Quality Improvement Explorer</h2>
     </div>
-    <p class="lab-viz-lead">Explore verified Sunnybrook stroke resuscitation outcomes, the conceptual Sonic Diagnosis (MASA / Pal-MASA) acoustic pipeline, and SiLab's translational research ecosystem.</p>
+    <p class="lab-viz-lead">Explore verified stroke resuscitation outcomes from one of the Toronto academic hospitals, voice as a biomarker using machine learning in dysphagia and stroke (Sonic Diagnosis / MASA &amp; Pal-MASA), and SiLab's translational research ecosystem.</p>
+  </div>
+
+  <div class="viz-flagship-grid" aria-label="Flagship lab research highlights">
+    <div class="viz-flagship-card viz-flagship-pcs">
+      <span class="viz-flagship-tag">Flagship QI &middot; Stroke Resuscitation</span>
+      <h3 class="viz-flagship-title">Protected Code Stroke &amp; CRM Simulation</h3>
+      <p class="viz-flagship-desc">Crisis Resource Management and the Protected Code Stroke protocol developed at one of the Toronto academic hospitals (47,945 downloads, 171 citations in AHA <em>Stroke</em>; adopted into national and international guidelines; 25% median door-to-needle reduction from 38.5 to 29 min).</p>
+    </div>
+    <div class="viz-flagship-card viz-flagship-voice">
+      <span class="viz-flagship-tag">Flagship AI &middot; Sonic Diagnosis (MASA / Pal-MASA)</span>
+      <h3 class="viz-flagship-title">Voice as a Biomarker: Machine Learning in Dysphagia &amp; Stroke</h3>
+      <p class="viz-flagship-desc">Deep learning (CNNs, Vision Transformers, and log-Mel spectral modeling) leveraging bedside vocal recordings as an objective, non-invasive acoustic biomarker for post-stroke dysphagia screening and broader swallowing-risk quality improvement (<em>Frontiers in Neuroscience</em>, 2023; Pal-MASA, 2025-2026).</p>
+    </div>
   </div>
 
   <div class="lab-viz-tabs">
@@ -38,14 +51,14 @@
 
         <figure class="viz-figure">
           <div class="viz-toolbar">
-            <span class="viz-toolbar-title">Sunnybrook Median Door-to-Needle Time (CRM Simulation + PDSA Redesign)</span>
+            <span class="viz-toolbar-title">Toronto Academic Hospital Median Door-to-Needle Time (CRM Simulation + PDSA Redesign)</span>
             <div class="viz-btn-group" role="group" aria-label="Door-to-needle display units">
               <button type="button" class="viz-pill is-active" data-dtn-mode="minutes" aria-pressed="true">Minutes</button>
               <button type="button" class="viz-pill" data-dtn-mode="percent" aria-pressed="false">% of Baseline</button>
             </div>
           </div>
           <div data-dtn-chart class="viz-chart-host"></div>
-          <figcaption class="viz-caption">Source: Sunnybrook Health Sciences Centre QI analysis comparing CRM-trained vs non-CRM code stroke activations across 1,000+ annual code strokes.</figcaption>
+          <figcaption class="viz-caption">Source: QI analysis at one of the Toronto academic hospitals comparing CRM-trained vs non-CRM code stroke activations across 1,000+ annual code strokes.</figcaption>
         </figure>
 
         <div class="viz-stream-explorer">
@@ -74,7 +87,7 @@
                 <tr>
                   <th scope="row">Pre-CRM Median Door-to-Needle</th>
                   <td>38.5 min</td>
-                  <td>Sunnybrook baseline prior to CRM simulation and PDSA redesign</td>
+                  <td>Baseline at one of the Toronto academic hospitals prior to CRM simulation and PDSA redesign</td>
                 </tr>
                 <tr>
                   <th scope="row">Post-CRM Median Door-to-Needle</th>
@@ -111,6 +124,7 @@
     <!-- Panel 2: Sonic Diagnosis Acoustic Biomarker Pipeline -->
     <div role="tabpanel" id="viz-panel-sonic" aria-labelledby="tab-sonic" hidden="until-found">
       <div class="viz-panel-inner" id="silab-sonic-viz">
+        <p class="viz-sonic-banner"><strong>Voice as a Biomarker - Machine Learning in Dysphagia &amp; Stroke:</strong> Project MASA and Pal-MASA apply deep learning (CNNs and Vision Transformers) to bedside speech spectrograms to detect subtle vocal perturbations associated with post-stroke dysphagia and swallowing risk.</p>
         <ol class="viz-pipeline-steps" aria-label="Sonic Diagnosis ML4QI pipeline stages">
           <li><strong>1. Bedside Audio</strong><span>Continuous or sustained phonation</span></li>
           <li><strong>2. Log-Mel STFT</strong><span>Time-frequency harmonic representation</span></li>
@@ -202,7 +216,7 @@
             </g>
 
             <rect x="130" y="182" width="420" height="22" rx="3" class="viz-eco-footer-box" />
-            <text x="340" y="197" text-anchor="middle" class="viz-eco-footer-text">Measured Bedside Quality Improvement · Sunnybrook · T-CAIREM · Toronto Stroke Networks</text>
+            <text x="340" y="197" text-anchor="middle" class="viz-eco-footer-text">Measured Bedside Quality Improvement · Toronto Academic Hospital · T-CAIREM · Toronto Stroke Networks</text>
           </svg>
 
           <div class="viz-eco-detail" aria-live="polite">

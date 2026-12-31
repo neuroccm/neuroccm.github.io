@@ -10,6 +10,6 @@ comments: FALSE
 
 **Dr. Khosravani Speaking on AI and Research Ethics**
 
-Thanks to Sunnybrook's REB for inviting Dr. Khosravani to speak on the applications of AI towards research ethics board review, grant applications, scientific methodology review, and standardization of processes.
+Thanks to the REB at one of the Toronto academic hospitals for inviting Dr. Khosravani to speak on the applications of AI towards research ethics board review, grant applications, scientific methodology review, and standardization of processes.
 
 [Back to news...](/news/)

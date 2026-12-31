@@ -50,7 +50,7 @@ Members of the lab are also involved in educational initiatives, including a pod
         Co-Facilitators Drs. Khosravani, Hawkes, Chapman
         Program:
         Phase 1 - Breakfast + Introduction to Point-of-care stroke US in Acute Stroke - Point-of-Care ECHO in Hyperacute Stroke - saving lives by taking a look
-        Phase 2 - US session; POCUS; basic cardiac for stroke, Optic nerve sheath; diameter, Vascular Access, Carotid Imaging, use of POCUS for LP, Sunnybrook Canadian Simulation
+        Phase 2 - US session; POCUS; basic cardiac for stroke, Optic nerve sheath; diameter, Vascular Access, Carotid Imaging, use of POCUS for LP, academic hospital simulation centre
         Phase 3 - (working lunch) EVT Complications & Considerations
         12:00-12:30 - (continue lunch) Lunch, Discussion, and adjourn
     * Archived thread on X (`@neuroccm`): <a href="https://twitter.com/neuroccm/status/1881546029599739970" rel="noopener noreferrer">View SRC T.O. FU highlights on X &rarr;</a>
@@ -59,7 +59,7 @@ Members of the lab are also involved in educational initiatives, including a pod
 
 * We are also exploring the intersection of machine learning and quality improvement, utilizing voice-based technologies to refine our methods. We have expertise in deep-learning and processing of audio signals.
 * Archived thread on X (`@neuroccm`): <a href="https://twitter.com/neuroccm/status/1806704940183597195" rel="noopener noreferrer">View AI4QI / voice biomarker update on X &rarr;</a>
-* Our pursuit of excellence extends to the cutting-edge field of machine learning. With support from T-CAIREM and SHSC, we are leveraging bedside physiologic recordings to improve the quality of acute stroke care.
+* Our pursuit of excellence extends to the cutting-edge field of machine learning. With support from T-CAIREM and one of the Toronto academic hospitals, we are leveraging bedside physiologic recordings to improve the quality of acute stroke care.
 * We are proud to have founded several initiatives, including the Neurology Quality and Innovations Lab (NQIL), in collaboration with Drs. Sara Mitchell and Charles Kassardjian.
 
 <h2 id="palliative">Routine Integration of Palliative Care in Stroke</h2>

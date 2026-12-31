@@ -21,7 +21,7 @@ Members of the lab are also involved in educational initiatives, including a pod
 **Stroke Innovation-machine learning Lab (SiLab) machine learning for quality improvement**
 * My lab is part of the [NQIL](https://www.nqil.ca/) group, at the University of Toronto; a hub for QI for neurology.
 * We also are exploring the intersection of machine learning and quality improvement, utilizing voice-based technologies to refine our methods. We have expertise in deep-learning and processing of audio signals.
-* Our pursuit of excellence extends to the cutting-edge field of machine learning. With support from [T-CAIREM](https://tcairem.utoronto.ca/) and SHSC, we are leveraging bedside physiologic recordings to improve the quality of acute stroke care.
+* Our pursuit of excellence extends to the cutting-edge field of machine learning. With support from [T-CAIREM](https://tcairem.utoronto.ca/) and one of the Toronto academic hospitals, we are leveraging bedside physiologic recordings to improve the quality of acute stroke care.
 
 * **Machine learning as applied to quality improvement in stroke**
     * **2026-2027 (current academic year)**
@@ -44,8 +44,8 @@ Members of the lab are also involved in educational initiatives, including a pod
     * Lab Members:
         * Rishit Dagli, Computer Science, U of T, T-CAIREM (2024 student award), now at NVIDIA doing a 1-year studentship, worked on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), and pioneered and developed SEE2SOUND
         * Dr. A. Balachandar, Neurology, U of T, Movement disorders Fellow and pursuing PhD in movement disorders and DBS, worked on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment)
-        * R. Saab, U of T Med, ML4QI in Stroke, works on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), Sunnybrook Research Institute
-        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, Sunnybrook Research Institute, T-CAIREM, HealthQuality, part of Project MASA
+        * R. Saab, U of T Med, ML4QI in Stroke, works on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), a Toronto academic hospital research institute
+        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, a Toronto academic hospital research institute, T-CAIREM, HealthQuality, part of Project MASA
         * H. Mahdi, Western University, Medicine, ML4QI in Stroke, part of project MASA
         * Dr. B. Tilley, Neurology, PGME Neurology, University of Toronto - working on the use LLMs in EHRs, and project 1stroke.org
         * Dr. E. Adegunna, Neurology, PGME Neurology, University of Toronto - working on palliative care in stroke
@@ -57,8 +57,8 @@ Members of the lab are also involved in educational initiatives, including a pod
     * Lab Members:
         * Rishit Dagli, Computer Science, U of T, T-CAIREM (2024 student award), now at NVIDIA doing a 1-year studentship, worked on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), and pioneered and developed SEE2SOUND
         * Dr. A. Balachandar, Neurology, U of T, Movement disorders Fellow and pursuing PhD in movement disorders and DBS, worked on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment)
-        * R. Saab, U of T Med, ML4QI in Stroke, works on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), Sunnybrook Research Institute
-        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, Sunnybrook Research Institute, T-CAIREM, HealthQuality, part of Project MASA
+        * R. Saab, U of T Med, ML4QI in Stroke, works on ML4QI in Stroke in project MASA (machine learning assisted swallowing assessment), a Toronto academic hospital research institute
+        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, a Toronto academic hospital research institute, T-CAIREM, HealthQuality, part of Project MASA
         * H. Mahdi, Western University, Medicine, ML4QI in Stroke, part of project MASA
         * Dr. B. Tilley, Neurology, PGME Neurology, University of Toronto - working on the use LLMs in EHRs, and project 1stroke.org
         * Dr. E. Adegunna, Neurology, PGME Neurology, University of Toronto - working on palliative care in stroke, and project Pal-MASA
@@ -70,9 +70,9 @@ Members of the lab are also involved in educational initiatives, including a pod
 * **2023-2024**
     * Lab Members:
         * Dr. A. Balachandar, Neurology, U of T, PGY4/5 Project, ML4QI in Stroke
-        * R. Saab, U of T Med, ML4QI in Stroke, Sunnybrook Research Institute
-        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, Sunnybrook Research Institute, T-CAIREM (2023 student award)
-        * H. Mahdi, Western University, Med, ML4QI in Stroke, Sunnybrook Research Institute
+        * R. Saab, U of T Med, ML4QI in Stroke, a Toronto academic hospital research institute
+        * E. Nashnoush, MSc, U of T Data Science, ML4QI in Stroke, a Toronto academic hospital research institute, T-CAIREM (2023 student award)
+        * H. Mahdi, Western University, Med, ML4QI in Stroke, a Toronto academic hospital research institute
         * Dr. B. Sivanandan, Neurology, U of T, PGY4/5 Project, Palliative Care in Stroke
         * Dr. M. Mahendiran, U of T, Family Medicine (graduated), Palliative Care research, Hospital Medicine Fellow (Orange Team)
         * Georges Khalaf, CREMS, Summer 2024, UGME, U of T Medicine

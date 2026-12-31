@@ -2,7 +2,7 @@
 
 **Dr. Houman Khosravani, MD PhD FRCPC**
 Assistant Professor, Division of Neurology, University of Toronto
-Sunnybrook Health Sciences Centre
+One of the Toronto Academic Hospitals
 
 ---
 
@@ -64,7 +64,7 @@ Developing evidence-based protocols for routine integration of palliative medici
 
 - **Pal-MASA** -- expanding ML dysphagia screening beyond stroke (AFP MD Funding)
 - **SEE-2-SOUND** -- accepted to SIGGRAPH 2025 ([arXiv:2406.06612](https://arxiv.org/abs/2406.06612))
-- AI and Research Ethics presentations at Sunnybrook REB
+- AI and Research Ethics presentations at the REB of one of the Toronto academic hospitals
 - Continued code stroke simulation curriculum development
 
 ---

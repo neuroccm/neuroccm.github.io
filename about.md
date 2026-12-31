@@ -25,7 +25,7 @@ My PhD work was in Neuroscience, labs of Dr. G. Zamponi and P. Federico. The foc
 * Prion protein's role in excitability and neuronal death - interaction between endogenous prion protein and NMDA receptors as a mechanism of excitotoxic neuronal death and hyper-excitability.
 * Defining the role of high-frequency oscillations in intracranial EEG recordings of patients with epilepsy, as precursors to the ictal onset zone both temporally and spatially.
 
-After graduate work and medical school I entered Neurology training at the University of Toronto for PGY1 and PGY2 before transitioning to Internal Medicine at the same institution. I completed my PGY4 and PGY5 training in Critical Care Medicine (Western University), followed by a a fellowship in Neurocritical Care (Sunnybrook Health Sciences Centre, University of Toronto) as well as ICU EEG (supervisor: Dr. Bryan Young). Subsequently, I completed a Stroke fellowship at Sunnybrook Health Sciences Centre.
+After graduate work and medical school I entered Neurology training at the University of Toronto for PGY1 and PGY2 before transitioning to Internal Medicine at the same institution. I completed my PGY4 and PGY5 training in Critical Care Medicine (Western University), followed by a fellowship in Neurocritical Care (at one of the Toronto academic hospitals, University of Toronto) as well as ICU EEG (supervisor: Dr. Bryan Young). Subsequently, I completed a Stroke fellowship at one of the Toronto academic hospitals.
 
 My main clinical focus is Stroke Neurology. I also continue to practice Internal Medicine and Neuro/Critical Care Medicine.
 

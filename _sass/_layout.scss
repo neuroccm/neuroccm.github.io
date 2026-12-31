@@ -2052,6 +2052,89 @@ h1, h2, h3 {
 }
 
 /**
+ * Flagship Research Highlights (Protected Code Stroke + Voice as a Biomarker)
+ */
+.viz-flagship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.95rem;
+}
+
+@media (max-width: 700px) {
+    .viz-flagship-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.viz-flagship-card {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--brand-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+}
+
+.viz-flagship-voice {
+    border-left-color: #0d7377;
+}
+
+.viz-flagship-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+    margin-bottom: 0.25rem;
+}
+
+.post-content .viz-flagship-title,
+.viz-flagship-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 0.35rem;
+    border-bottom: 0;
+    padding-bottom: 0;
+    color: var(--text-color);
+}
+
+.viz-flagship-desc {
+    font-size: 13.5px;
+    line-height: 1.48;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.viz-sonic-banner {
+    margin: 0 0 0.85rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid #0d7377;
+    border-radius: 4px;
+    background-color: var(--surface-subtle);
+    font-size: 13.5px;
+    line-height: 1.48;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        .viz-flagship-voice,
+        .viz-sonic-banner {
+            border-left-color: #2dd4bf;
+        }
+    }
+}
+
+:root[data-theme="dark"] {
+    .viz-flagship-voice,
+    .viz-sonic-banner {
+        border-left-color: #2dd4bf;
+    }
+}
+
+/**
  * AI lab website banner (moved out of inline styles for strict CSP)
  */
 .ai-lab-banner {

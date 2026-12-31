@@ -116,7 +116,7 @@
       shortLabel: 'Boot Camp',
       title: 'Stroke Boot Camp for Incoming PGY1 Residents (2020-2025)',
       metric: '6 annual city-wide cohorts',
-      detail: 'Annual July orientation at Sunnybrook for incoming University of Toronto neurology residents, run before residency begins and grown into full Sunnybrook Canadian Simulation Centre sessions.'
+      detail: 'Annual July orientation at one of the Toronto academic hospitals for incoming University of Toronto neurology residents, run before residency begins and grown into full academic hospital simulation centre sessions.'
     },
     {
       id: 'csrn-dtct',
@@ -208,7 +208,7 @@
         viewBox: '0 0 ' + width + ' ' + height,
         class: 'viz-svg-chart',
         role: 'img',
-        'aria-label': 'Sunnybrook median door-to-needle time comparison showing a 25 percent reduction from 38.5 minutes to 29.0 minutes after Crisis Resource Management simulation and PDSA redesign'
+        'aria-label': 'Toronto academic hospital median door-to-needle time comparison showing a 25 percent reduction from 38.5 minutes to 29.0 minutes after Crisis Resource Management simulation and PDSA redesign'
       });
 
       var defs = svgEl('defs');
@@ -629,7 +629,7 @@
         'SEE2SOUND (Spatial audio generation, accepted at SIGGRAPH 2025)',
         '1stroke & Project APEX (LLMs for EHR workflows, stroke pathways & academic evaluation)'
       ],
-      partners: 'T-CAIREM · Sunnybrook Research Institute · NQIL · University of Toronto Neurology'
+      partners: 'T-CAIREM · Toronto Academic Hospital Research Institute · NQIL · University of Toronto Neurology'
     },
     resus: {
       title: 'Pillar 2: Stroke Resuscitation & CRM Simulation',
@@ -637,11 +637,11 @@
       summary: 'Originators of the "stroke resuscitation" concept and Protected Code Stroke protocol, embedding Crisis Resource Management and multi-stream simulation across hyperacute stroke care.',
       projects: [
         'Protected Code Stroke (47,945 downloads, 171 citations; national & international guidelines)',
-        'Multi-stream Sunnybrook simulation: ED In Situ, CSRN, Boot Camp, B4 NVU (91%), EVT Sedation',
+        'Multi-stream Toronto academic hospital simulation: ED In Situ, CSRN, Boot Camp, B4 NVU (91%), EVT Sedation',
         'Stroke Resuscitation Courses: SRC-TO (2024), SRC-FU POCUS (2025), SRC-Ottawa National (2025)',
         '25% median door-to-needle reduction (38.5 to 29 min across 1,000+ code strokes/yr)'
       ],
-      partners: 'NICE (@neuroresuslab) · Sunnybrook Canadian Simulation Centre · Toronto Stroke Networks'
+      partners: 'NICE (@neuroresuslab) · Toronto Academic Hospital Simulation Centre · Toronto Stroke Networks'
     },
     palliative: {
       title: 'Pillar 3: Integrative Stroke Palliative Care & Education',
