@@ -1,11 +1,18 @@
-<nav>
-  <p>
-  <center>
-  |{% for item in site.data.navigation %}
-     <a href="{{ item.link % }}" {% if item.link == page.url %}class="active"{% endif %}>
-      {{ item.name }}
-    </a>
-  {% endfor %}|
-  </center>
-
-</nav>
+<header class="vintage-header">
+  <div class="wrapper vintage-nav-bar">
+    <nav class="vintage-nav" aria-label="Primary">
+      <span class="nav-pipe" aria-hidden="true">|</span>
+      {% for item in site.data.navigation %}
+        {% assign clean_item = item.link | replace: 'index.html', '' %}
+        {% assign clean_page = page.url | replace: 'index.html', '' %}
+        <a href="{{ item.link }}" {% if clean_item == clean_page %}class="active" aria-current="page"{% endif %}>{{ item.name }}</a>
+        <span class="nav-pipe" aria-hidden="true">|</span>
+      {% endfor %}
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false">
+      <span class="theme-label-light">Dark</span>
+      <span class="theme-label-dark">Light</span>
+      <span class="visually-hidden"> theme toggle</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,219 @@
+<section class="lab-viz-suite" aria-labelledby="lab-viz-heading">
+  <div class="lab-viz-header">
+    <div>
+      <p class="lab-viz-kicker">Interactive Science &amp; QI Figures</p>
+      <h2 id="lab-viz-heading" class="lab-viz-title">Translational Stroke AI &amp; Quality Improvement Explorer</h2>
+    </div>
+    <p class="lab-viz-lead">Explore verified Sunnybrook stroke resuscitation outcomes, the conceptual Sonic Diagnosis (MASA / Pal-MASA) acoustic pipeline, and SiLab's translational research ecosystem.</p>
+  </div>
+
+  <div class="lab-viz-tabs">
+    <div class="viz-tablist" role="tablist" aria-label="Interactive lab figures">
+      <button type="button" role="tab" id="tab-resus" class="viz-tab" aria-selected="true" tabindex="0">1. Stroke Resuscitation &amp; QI</button>
+      <button type="button" role="tab" id="tab-sonic" class="viz-tab" aria-selected="false" tabindex="-1">2. Sonic Diagnosis (MASA)</button>
+      <button type="button" role="tab" id="tab-ecosystem" class="viz-tab" aria-selected="false" tabindex="-1">3. Research Ecosystem</button>
+    </div>
+
+    <!-- Panel 1: Verified Stroke Resuscitation & QI Metrics -->
+    <div role="tabpanel" id="viz-panel-resus" aria-labelledby="tab-resus">
+      <div class="viz-panel-inner" id="silab-resus-viz">
+        <div class="viz-kpi-grid" aria-label="Verified stroke resuscitation quality improvement metrics">
+          <div class="viz-kpi-card">
+            <span class="viz-kpi-value">38.5 &rarr; 29 min</span>
+            <span class="viz-kpi-label">Median Door-to-Needle (-25%, durable &gt;11 mo)</span>
+          </div>
+          <div class="viz-kpi-card">
+            <span class="viz-kpi-value">1,000+ / yr</span>
+            <span class="viz-kpi-label">Code strokes managed; top 2 in Ontario low 30-day mortality</span>
+          </div>
+          <div class="viz-kpi-card">
+            <span class="viz-kpi-value">47,945</span>
+            <span class="viz-kpi-label">Protected Code Stroke downloads (171 citations, AHA Stroke)</span>
+          </div>
+          <div class="viz-kpi-card">
+            <span class="viz-kpi-value">25,000+</span>
+            <span class="viz-kpi-label">Educational platform instances (9,100+ unique users)</span>
+          </div>
+        </div>
+
+        <figure class="viz-figure">
+          <div class="viz-toolbar">
+            <span class="viz-toolbar-title">Sunnybrook Median Door-to-Needle Time (CRM Simulation + PDSA Redesign)</span>
+            <div class="viz-btn-group" role="group" aria-label="Door-to-needle display units">
+              <button type="button" class="viz-pill is-active" data-dtn-mode="minutes" aria-pressed="true">Minutes</button>
+              <button type="button" class="viz-pill" data-dtn-mode="percent" aria-pressed="false">% of Baseline</button>
+            </div>
+          </div>
+          <div data-dtn-chart class="viz-chart-host"></div>
+          <figcaption class="viz-caption">Source: Sunnybrook Health Sciences Centre QI analysis comparing CRM-trained vs non-CRM code stroke activations across 1,000+ annual code strokes.</figcaption>
+        </figure>
+
+        <div class="viz-stream-explorer">
+          <p class="viz-subhead">Interprofessional Simulation &amp; Course Streams (2019-2026) - select a milestone:</p>
+          <div data-stream-timeline class="viz-stream-timeline" role="group" aria-label="Stroke resuscitation program milestones"></div>
+          <div class="viz-stream-detail" aria-live="polite">
+            <p class="viz-stream-detail-meta" data-stream-meta></p>
+            <p class="viz-stream-detail-title" data-stream-title></p>
+            <p class="viz-stream-detail-text" data-stream-detail></p>
+          </div>
+        </div>
+
+        <details class="viz-data-table">
+          <summary>View structured metrics table (accessible data alternative)</summary>
+          <div class="viz-table-wrap">
+            <table>
+              <caption>Verified Stroke Resuscitation &amp; QI Program Metrics</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Context</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Pre-CRM Median Door-to-Needle</th>
+                  <td>38.5 min</td>
+                  <td>Sunnybrook baseline prior to CRM simulation and PDSA redesign</td>
+                </tr>
+                <tr>
+                  <th scope="row">Post-CRM Median Door-to-Needle</th>
+                  <td>29.0 min (-25%)</td>
+                  <td>Below national average, durable &gt;11 months; holding near 30 min</td>
+                </tr>
+                <tr>
+                  <th scope="row">Annual Service Volume</th>
+                  <td>1,000+ code strokes/yr</td>
+                  <td>Top 2 in Ontario for low 30-day stroke mortality and readmission</td>
+                </tr>
+                <tr>
+                  <th scope="row">Protected Code Stroke Reach</th>
+                  <td>47,945 downloads, 171 citations</td>
+                  <td>AHA / Stroke publisher metrics (August 2026); integrated into guidelines</td>
+                </tr>
+                <tr>
+                  <th scope="row">B4 NVU Skills Days</th>
+                  <td>91% participation</td>
+                  <td>Measured gains in nursing knowledge and high-acuity confidence</td>
+                </tr>
+                <tr>
+                  <th scope="row">Educational Platform Reach</th>
+                  <td>25,000+ instances / 9,100+ users</td>
+                  <td>Running since 2017; trainees, stroke clinicians, and Ontario EMS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Panel 2: Sonic Diagnosis Acoustic Biomarker Pipeline -->
+    <div role="tabpanel" id="viz-panel-sonic" aria-labelledby="tab-sonic" hidden="until-found">
+      <div class="viz-panel-inner" id="silab-sonic-viz">
+        <ol class="viz-pipeline-steps" aria-label="Sonic Diagnosis ML4QI pipeline stages">
+          <li><strong>1. Bedside Audio</strong><span>Continuous or sustained phonation</span></li>
+          <li><strong>2. Log-Mel STFT</strong><span>Time-frequency harmonic representation</span></li>
+          <li><strong>3. CNN / ViT Encoder</strong><span>Spectral patch &amp; formant modeling</span></li>
+          <li><strong>4. QI Screening</strong><span>TOR-BSST / dysphagia risk support</span></li>
+        </ol>
+
+        <figure class="viz-figure">
+          <div class="viz-toolbar">
+            <div class="viz-btn-group" role="group" aria-label="Acoustic visualization mode">
+              <button type="button" class="viz-pill is-active" data-sonic-mode="baseline" aria-pressed="true">Harmonic Baseline</button>
+              <button type="button" class="viz-pill" data-sonic-mode="perturbed" aria-pressed="false">Perturbed / Wet Regime</button>
+              <button type="button" class="viz-pill" data-sonic-mode="attention" aria-pressed="false">CNN / ViT Patch Attention</button>
+            </div>
+            <button type="button" class="viz-pill" data-sonic-sweep>Animate Sweep</button>
+          </div>
+
+          <canvas data-sonic-canvas class="viz-sonic-canvas" width="680" height="220" role="img" aria-label="Conceptual log-Mel spectrogram illustrating voice harmonics, acoustic perturbation, and CNN or Vision Transformer spectral patch attention"></canvas>
+
+          <div class="viz-probe-controls">
+            <label for="sonic-probe-range" class="viz-probe-label">
+              <span>Inspect time slice:</span>
+              <output data-sonic-probe-out for="sonic-probe-range">0.90 s</output>
+            </label>
+            <input type="range" id="sonic-probe-range" data-sonic-probe min="0" max="1" step="0.01" value="0.45">
+          </div>
+
+          <div class="viz-telemetry-strip" aria-live="polite">
+            <div class="viz-telemetry-item">
+              <span class="viz-telemetry-label">Est. F0 Pitch</span>
+              <span class="viz-telemetry-val" data-readout-f0>136 Hz</span>
+            </div>
+            <div class="viz-telemetry-item">
+              <span class="viz-telemetry-label">Harmonic-to-Noise</span>
+              <span class="viz-telemetry-val" data-readout-hnr>21.4 dB</span>
+            </div>
+            <div class="viz-telemetry-item">
+              <span class="viz-telemetry-label">Patch Attention Wt</span>
+              <span class="viz-telemetry-val" data-readout-attn>0.21</span>
+            </div>
+          </div>
+
+          <p class="viz-mode-note" data-sonic-summary></p>
+          <figcaption class="viz-caption">Conceptual methodology figure for Project MASA and Pal-MASA (Sonic Diagnosis). Synthesized vocal formant harmonics are displayed for educational illustration; no patient audio is included.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Panel 3: Translational Research Pillars & Ecosystem -->
+    <div role="tabpanel" id="viz-panel-ecosystem" aria-labelledby="tab-ecosystem" hidden="until-found">
+      <div class="viz-panel-inner" id="silab-ecosystem-viz">
+        <div class="viz-toolbar">
+          <span class="viz-toolbar-title">Select a SiLab Research Pillar</span>
+          <div class="viz-btn-group" role="group" aria-label="Select research pillar">
+            <button type="button" class="viz-pill is-active" data-pillar="ai4qi" aria-pressed="true">#AI4QI / ML4QI</button>
+            <button type="button" class="viz-pill" data-pillar="resus" aria-pressed="false">Stroke Resuscitation</button>
+            <button type="button" class="viz-pill" data-pillar="palliative" aria-pressed="false">Palliative &amp; Education</button>
+          </div>
+        </div>
+
+        <figure class="viz-figure">
+          <svg viewBox="0 0 680 210" class="viz-svg-chart viz-eco-svg" role="img" aria-label="Translational diagram linking SiLab hub to three core research pillars: AI4QI machine learning, Stroke Resuscitation simulation, and Integrative Palliative Care and Education">
+            <line x1="340" y1="42" x2="118" y2="112" class="viz-eco-edge" />
+            <line x1="340" y1="42" x2="340" y2="112" class="viz-eco-edge" />
+            <line x1="340" y1="42" x2="562" y2="112" class="viz-eco-edge" />
+            <line x1="118" y1="158" x2="340" y2="192" class="viz-eco-edge-muted" />
+            <line x1="340" y1="158" x2="340" y2="192" class="viz-eco-edge-muted" />
+            <line x1="562" y1="158" x2="340" y2="192" class="viz-eco-edge-muted" />
+
+            <rect x="215" y="10" width="250" height="36" rx="4" class="viz-eco-hub" />
+            <text x="340" y="33" text-anchor="middle" class="viz-eco-hub-text">SiLab · U of T Neurology &amp; NQIL</text>
+
+            <g class="viz-eco-node is-selected" data-svg-pillar="ai4qi">
+              <rect x="18" y="108" width="200" height="54" rx="4" class="viz-eco-box" />
+              <text x="118" y="131" text-anchor="middle" class="viz-eco-node-title">#AI4QI / ML4QI</text>
+              <text x="118" y="149" text-anchor="middle" class="viz-eco-node-sub">MASA · Pal-MASA · SEE2SOUND · 1stroke</text>
+            </g>
+
+            <g class="viz-eco-node" data-svg-pillar="resus">
+              <rect x="240" y="108" width="200" height="54" rx="4" class="viz-eco-box" />
+              <text x="340" y="131" text-anchor="middle" class="viz-eco-node-title">Stroke Resuscitation</text>
+              <text x="340" y="149" text-anchor="middle" class="viz-eco-node-sub">CRM · Protected CS · NICE · SRC</text>
+            </g>
+
+            <g class="viz-eco-node" data-svg-pillar="palliative">
+              <rect x="462" y="108" width="200" height="54" rx="4" class="viz-eco-box" />
+              <text x="562" y="131" text-anchor="middle" class="viz-eco-node-title">Palliative &amp; Education</text>
+              <text x="562" y="149" text-anchor="middle" class="viz-eco-node-sub">Acute Stroke Pall · EEG Physics · Stroke FM</text>
+            </g>
+
+            <rect x="130" y="182" width="420" height="22" rx="3" class="viz-eco-footer-box" />
+            <text x="340" y="197" text-anchor="middle" class="viz-eco-footer-text">Measured Bedside Quality Improvement · Sunnybrook · T-CAIREM · Toronto Stroke Networks</text>
+          </svg>
+
+          <div class="viz-eco-detail" aria-live="polite">
+            <p class="viz-stream-detail-title" data-eco-title></p>
+            <p class="viz-stream-detail-meta" data-eco-sub></p>
+            <p class="viz-stream-detail-text" data-eco-summary></p>
+            <ul class="viz-eco-list" data-eco-list></ul>
+            <p class="viz-eco-partners" data-eco-partners></p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

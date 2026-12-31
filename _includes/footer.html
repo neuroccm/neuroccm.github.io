@@ -2,7 +2,7 @@
 
   <div class="wrapper">
 
-    <h2 class="footer-heading">{{site.title}}</h2>
+    <h2 class="footer-heading">{{ site.title }}</h2>
 
     <div class="footer-col-wrapper">
       <div class="footer-col footer-col-1">
@@ -10,11 +10,11 @@
           <li>{{ site.title }}</li>
           <li><a href="/contact/">Contact the Lab</a></li>
         </ul>
-        <font size=1>
-          For full details of neuroccm.org/ncrit.org’s disclosure statement, please see <a href="/disclaimer.html">full statement</a> of disclosure.
-        </font>
+        <p class="footer-note">
+          <small>For full details of neuroccm.org/ncrit.org's disclosure statement, please see <a href="/disclaimer.html">full statement</a> of disclosure.</small>
+        </p>
         {%- if site.last_updated -%}
-        <p><font size=1>Last updated: {{ site.last_updated_at | date: '%B %-d, %Y at %-I:%M %p %Z' }}.</font></p>
+        <p class="footer-note"><small>Last updated: {{ site.last_updated_at | date: '%B %-d, %Y at %-I:%M %p %Z' }}.</small></p>
         {%- endif %}
       </div>
 

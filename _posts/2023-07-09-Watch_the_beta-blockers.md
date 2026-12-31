@@ -8,11 +8,7 @@ comments: FALSE
 
 [Back to posts...](/posts/index.html)
 
-<blockquote class="twitter-tweet">
-  <p lang="en" dir="ltr">...</p>&mdash; ...
-  <a href="https://twitter.com/neuroccm/status/1629906707005440014">...</a>
-</blockquote> 
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+> Referenced thread on X (`@neuroccm`): [View original post on beta-blockers and atrial fibrillation detection](https://twitter.com/neuroccm/status/1629906707005440014)
 
 I posted about this previously - did not get much traction :)
 I am sure someone will go ahead and refute or prove this in a trial or looking back at the data.

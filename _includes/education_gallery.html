@@ -1,0 +1,226 @@
+<section class="edu-showcase" aria-label="Educational resources and multimedia">
+  <div class="edu-toolbar" id="edu-filter-bar" role="group" aria-label="Filter education resources by category">
+    <div class="filter-pills">
+      <button type="button" class="filter-pill is-active" data-edu-filter="all" aria-pressed="true">All (6)</button>
+      <button type="button" class="filter-pill" data-edu-filter="resuscitation" aria-pressed="false">Resuscitation &amp; CRM</button>
+      <button type="button" class="filter-pill" data-edu-filter="courses" aria-pressed="false">Interactive Courses</button>
+      <button type="button" class="filter-pill" data-edu-filter="podcasts" aria-pressed="false">Podcasts &amp; Audio</button>
+    </div>
+    <span id="edu-filter-count" class="filter-count" aria-live="polite">Showing 6 educational resources</span>
+  </div>
+
+  <div class="edu-grid" id="edu-gallery-grid">
+    <!-- 1. Stroke Resuscitation & Simulation Website -->
+    <article class="edu-card" data-edu-cats="resuscitation courses">
+      <a class="edu-thumb-link" href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer" aria-label="Open Stroke Resuscitation Simulation Lab website">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-resus">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-resus"/>
+            <!-- Stylized resuscitation clock & neurovascular crest -->
+            <circle cx="52" cy="62" r="34" class="edu-resus-outer"/>
+            <circle cx="52" cy="62" r="24" class="edu-resus-inner"/>
+            <line x1="52" y1="62" x2="52" y2="44" class="edu-resus-hand"/>
+            <line x1="52" y1="62" x2="66" y2="68" class="edu-resus-hand edu-resus-hand-accent"/>
+            <circle cx="52" cy="62" r="3" class="edu-resus-pivot"/>
+            <text x="98" y="34" class="edu-resus-kicker">SILAB &middot; 2017+</text>
+            <text x="98" y="54" class="edu-resus-title">STROKE</text>
+            <text x="98" y="70" class="edu-resus-title">RESUS LAB</text>
+            <text x="98" y="88" class="edu-resus-sub">TEAMS &middot; COURSES</text>
+            <text x="98" y="100" class="edu-resus-sub">CRM FRAMEWORK</text>
+          </svg>
+          <span class="edu-thumb-tag">25k+ views</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Resuscitation Website &middot; Since 2017</div>
+        <h2 class="edu-card-title"><a href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer">Simulation Lab - Medical &amp; Stroke Resuscitation</a></h2>
+        <p class="edu-card-desc">The core stroke resuscitation and simulation website (<code>sites.google.com/torontoneurology.org/silab</code>) used by neurology trainees, stroke clinicians, and Ontario EMS, including NICE protocols and hyperacute code stroke teaching materials.</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer">Visit Resuscitation Website &rarr;</a>
+          <a class="edu-link-secondary" href="https://www.strokeinnovationlab.ca/projects/4_project/" rel="noopener noreferrer">Program Overview</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. EEG Physics for Residents -->
+    <article class="edu-card" data-edu-cats="courses">
+      <a class="edu-thumb-link" href="/eeg-physics/" aria-label="Open EEG Physics for Residents interactive course">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-eeg">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-eeg"/>
+            <g transform="translate(14,14)">
+              <polygon points="36,3 31,11 41,11" class="edu-eeg-outline"/>
+              <circle cx="36" cy="48" r="35" class="edu-eeg-head"/>
+              <ellipse cx="28" cy="36" rx="18" ry="13" class="edu-eeg-pos-outer"/>
+              <ellipse cx="28" cy="36" rx="10" ry="7" class="edu-eeg-pos-inner"/>
+              <ellipse cx="46" cy="59" rx="16" ry="12" class="edu-eeg-neg-outer"/>
+              <ellipse cx="46" cy="59" rx="9" ry="6" class="edu-eeg-neg-inner"/>
+              <line x1="28" y1="36" x2="46" y2="59" class="edu-eeg-dipole"/>
+              <text x="24" y="39" class="edu-eeg-pole">+</text>
+              <text x="43" y="62" class="edu-eeg-pole">-</text>
+              <circle cx="23" cy="23" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="49" cy="23" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="15" cy="48" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="36" cy="48" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="57" cy="48" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="24" cy="72" r="1.8" class="edu-eeg-dot"/>
+              <circle cx="48" cy="72" r="1.8" class="edu-eeg-dot"/>
+            </g>
+            <g transform="translate(96,20)">
+              <text x="0" y="7" class="edu-svg-micro">Fp1-F3</text>
+              <polyline points="0,20 12,20 18,16 24,25 31,11 38,24 46,19 56,21 68,20" class="edu-eeg-trace"/>
+              <text x="0" y="42" class="edu-svg-micro">F3-C3</text>
+              <polyline points="0,55 14,55 21,59 27,48 34,64 42,52 50,56 60,54 68,55" class="edu-eeg-trace edu-eeg-trace-accent"/>
+              <text x="0" y="77" class="edu-svg-micro">C3-P3</text>
+              <polyline points="0,89 16,89 24,87 32,94 40,83 48,91 58,88 68,89" class="edu-eeg-trace"/>
+            </g>
+          </svg>
+          <span class="edu-thumb-tag">8 lessons</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Interactive Course &middot; Neurology Residents</div>
+        <h2 class="edu-card-title"><a href="/eeg-physics/">EEG Physics for Residents</a></h2>
+        <p class="edu-card-desc">An interactive course on the physics of scalp EEG, written for neurology residents with no physics background. Eight short lessons let you move a current source inside a head, switch reference electrodes, thin the skull, and sharpen a scalp map, each with a prediction question and a clinical link. It ends with five practice cases and a checklist for reading EEGs.</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="/eeg-physics/">Open EEG Physics Course &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Stroke FM Podcast -->
+    <article class="edu-card" data-edu-cats="podcasts">
+      <a class="edu-thumb-link" href="https://podcasts.apple.com/ca/podcast/stroke-fm/id1795592223" rel="noopener noreferrer" aria-label="Listen to Stroke FM Podcast on Apple Podcasts">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-podcast">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-pod"/>
+            <path d="M 134 26 A 18 18 0 0 1 134 52" class="edu-pod-arc"/>
+            <path d="M 142 20 A 26 26 0 0 1 142 58" class="edu-pod-arc edu-pod-arc-soft"/>
+            <rect x="115" y="27" width="12" height="22" rx="6" class="edu-pod-mic"/>
+            <path d="M 111 42 A 10 10 0 0 0 131 42" class="edu-pod-mic-stand"/>
+            <line x1="121" y1="52" x2="121" y2="59" class="edu-pod-mic-stand"/>
+            <line x1="115" y1="59" x2="127" y2="59" class="edu-pod-mic-stand"/>
+            <rect x="14" y="16" width="38" height="14" rx="2" class="edu-pod-pill"/>
+            <text x="33" y="26" text-anchor="middle" class="edu-pod-pill-text">CSC</text>
+            <text x="14" y="51" class="edu-pod-title">STROKE FM</text>
+            <text x="14" y="65" class="edu-pod-sub">PODCAST SERIES</text>
+            <g transform="translate(14,76)" class="edu-eq-bars">
+              <rect x="0" y="16" width="6" height="18" rx="2" class="edu-eq-bar"/>
+              <rect x="10" y="8" width="6" height="26" rx="2" class="edu-eq-bar edu-eq-bar-hi"/>
+              <rect x="20" y="14" width="6" height="20" rx="2" class="edu-eq-bar"/>
+              <rect x="30" y="4" width="6" height="30" rx="2" class="edu-eq-bar edu-eq-bar-hi"/>
+              <rect x="40" y="12" width="6" height="22" rx="2" class="edu-eq-bar"/>
+              <rect x="50" y="18" width="6" height="16" rx="2" class="edu-eq-bar"/>
+              <rect x="60" y="6" width="6" height="28" rx="2" class="edu-eq-bar edu-eq-bar-hi"/>
+              <rect x="70" y="14" width="6" height="20" rx="2" class="edu-eq-bar"/>
+              <rect x="80" y="10" width="6" height="24" rx="2" class="edu-eq-bar"/>
+              <rect x="90" y="20" width="6" height="14" rx="2" class="edu-eq-bar"/>
+              <rect x="100" y="8" width="6" height="26" rx="2" class="edu-eq-bar edu-eq-bar-hi"/>
+              <rect x="110" y="16" width="6" height="18" rx="2" class="edu-eq-bar"/>
+              <rect x="120" y="12" width="6" height="22" rx="2" class="edu-eq-bar"/>
+              <rect x="130" y="22" width="6" height="12" rx="2" class="edu-eq-bar"/>
+              <rect x="140" y="16" width="6" height="18" rx="2" class="edu-eq-bar"/>
+            </g>
+          </svg>
+          <span class="edu-thumb-tag">Audio</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Podcast &middot; Canadian Stroke Consortium</div>
+        <h2 class="edu-card-title"><a href="https://podcasts.apple.com/ca/podcast/stroke-fm/id1795592223" rel="noopener noreferrer">Stroke FM Podcast</a></h2>
+        <p class="edu-card-desc">Have you heard of thrombolysis? We are here to deliver anxiolysis when it comes to learning about stroke. Developed by physicians in the Toronto Neurology program and the official podcast of the Canadian Stroke Consortium (CSC episodes designated with the prefix "CSC").</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="https://podcasts.apple.com/ca/podcast/stroke-fm/id1795592223" rel="noopener noreferrer">Apple Podcasts &rarr;</a>
+          <a class="edu-link-secondary" href="https://open.spotify.com/show/5GSIfpaQVfCpGr0HRdZjnI?si=b6b3aec66cf94fd5" rel="noopener noreferrer">Spotify &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Crisis Resource Management (CRM) Video & ICU Care -->
+    <article class="edu-card" data-edu-cats="resuscitation">
+      <a class="edu-thumb-link" href="https://sites.google.com/torontoneurology.org/silab/crm" rel="noopener noreferrer" aria-label="Open Crisis Resource Management video and ICU care page">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-crm">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-crm"/>
+            <circle cx="64" cy="62" r="36" class="edu-crm-ring"/>
+            <circle cx="64" cy="26" r="5" class="edu-crm-node"/>
+            <circle cx="100" cy="62" r="5" class="edu-crm-node"/>
+            <circle cx="64" cy="98" r="5" class="edu-crm-node"/>
+            <circle cx="28" cy="62" r="5" class="edu-crm-node"/>
+            <circle cx="64" cy="62" r="18" class="edu-crm-play-bg"/>
+            <polygon points="59,53 59,71 74,62" class="edu-crm-play-tri"/>
+            <text x="114" y="34" class="edu-crm-title">CRM</text>
+            <text x="114" y="51" class="edu-crm-item">Triage</text>
+            <text x="114" y="66" class="edu-crm-item">Role Clarity</text>
+            <text x="114" y="81" class="edu-crm-item">Closed Loop</text>
+            <text x="114" y="96" class="edu-crm-item">Debriefing</text>
+          </svg>
+          <span class="edu-thumb-tag">CRM Video</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Video Curriculum &middot; Neurocritical Care</div>
+        <h2 class="edu-card-title"><a href="https://sites.google.com/torontoneurology.org/silab/crm" rel="noopener noreferrer">Crisis Resource Management Video &amp; ICU Care</a></h2>
+        <p class="edu-card-desc">Video modules and bedside resuscitation frameworks translating Crisis Resource Management (situational awareness, cognitive load mitigation, role clarity, and structured debriefing) to code stroke and neuro-ICU teams.</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="https://sites.google.com/torontoneurology.org/silab/crm" rel="noopener noreferrer">Open CRM &amp; ICU Videos &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. NORSE Institute Podcasts -->
+    <article class="edu-card" data-edu-cats="podcasts">
+      <a class="edu-thumb-link" href="https://soundcloud.com/user-307800584" rel="noopener noreferrer" aria-label="Listen to NORSE Institute Podcasts on SoundCloud">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-norse">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-norse"/>
+            <text x="14" y="28" class="edu-norse-title">NORSE INSTITUTE</text>
+            <text x="14" y="42" class="edu-norse-sub">STATUS EPILEPTICUS AUDIO</text>
+            <polyline points="12,78 24,78 29,56 34,88 41,72 48,78 60,78 65,52 70,90 77,70 84,78 96,78 101,55 106,89 113,71 120,78 132,78 137,54 142,88 149,72 156,78 168,78" class="edu-norse-wave"/>
+            <rect x="14" y="102" width="152" height="5" rx="2.5" class="edu-norse-track"/>
+            <rect x="14" y="102" width="92" height="5" rx="2.5" class="edu-norse-progress"/>
+            <circle cx="106" cy="104.5" r="4.5" class="edu-norse-knob"/>
+          </svg>
+          <span class="edu-thumb-tag">SoundCloud</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Podcast &middot; Status Epilepticus</div>
+        <h2 class="edu-card-title"><a href="https://soundcloud.com/user-307800584" rel="noopener noreferrer">NORSE Institute Podcasts</a></h2>
+        <p class="edu-card-desc">Audio episodes recorded for the NORSE Institute focusing on New-Onset Refractory Status Epilepticus (NORSE), neurocritical care management, and acute seizure emergencies.</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="https://soundcloud.com/user-307800584" rel="noopener noreferrer">Listen on SoundCloud &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. ICU Boot Camp, TBI Interviews & Provincial Stroke Rounds -->
+    <article class="edu-card" data-edu-cats="resuscitation podcasts">
+      <a class="edu-thumb-link" href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer" aria-label="Explore ICU Boot Camp, TBI series, and Provincial Stroke Rounds">
+        <div class="edu-thumb edu-thumb-svg edu-thumb-icu">
+          <svg viewBox="0 0 180 124" class="edu-svg-plate" role="img" aria-hidden="true">
+            <rect width="180" height="124" class="edu-plate-bg-icu"/>
+            <text x="14" y="24" class="edu-icu-kicker">NEURO-ICU &middot; ROUNDS</text>
+            <text x="14" y="38" class="edu-icu-sub">ICU BOOT CAMP &middot; TBI SERIES</text>
+            <!-- Dual physiological traces (ABP & ICP) -->
+            <text x="14" y="57" class="edu-icu-ch">CPP</text>
+            <polyline points="38,60 48,60 54,46 60,57 65,53 72,60 88,60 94,46 100,57 105,53 112,60 128,60 134,46 140,57 145,53 152,60 166,60" class="edu-icu-wave-a"/>
+            <text x="14" y="88" class="edu-icu-ch">ICP</text>
+            <polyline points="38,91 50,91 58,82 66,86 74,83 84,91 98,91 106,82 114,86 122,83 132,91 146,91 154,82 166,91" class="edu-icu-wave-b"/>
+            <text x="14" y="111" class="edu-icu-foot">Sunnybrook Neurocritical Care</text>
+          </svg>
+          <span class="edu-thumb-tag">Ongoing</span>
+        </div>
+      </a>
+      <div class="edu-card-body">
+        <div class="edu-card-kicker">Neuro-ICU Series &amp; Provincial Rounds</div>
+        <h2 class="edu-card-title"><a href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer">ICU Boot Camp, TBI Interviews &amp; Provincial Rounds</a></h2>
+        <p class="edu-card-desc">Ongoing multimedia curriculum including the ICU Boot Camp series, a TBI interview series with Dr. Martin Chapman (Neurointensivist, Sunnybrook Health Sciences Centre), and May 2026 Provincial Stroke Rounds materials.</p>
+        <div class="edu-card-links">
+          <a class="edu-link-primary" href="https://sites.google.com/torontoneurology.org/silab" rel="noopener noreferrer">Resuscitation Hub &rarr;</a>
+          <a class="edu-link-secondary" href="https://www.strokeinnovationlab.ca/projects/4_project/" rel="noopener noreferrer">Provincial Stroke Rounds</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

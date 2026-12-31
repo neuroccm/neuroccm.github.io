@@ -166,6 +166,7 @@ layout: page
 title: Contact
 permalink: /contact/
 comments: FALSE
+contact_page: true
 ---
 
 FRONTMATTER

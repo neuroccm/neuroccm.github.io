@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   {% include head.html %}
 
   <body>
+    <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-    <!--The below was commented out by HOUMAN to get to use the other header structure-->
-    <!-- {% include header.html %} -->
     {% include navigation.html %}
 
-
-
-    <div class="page-content">
+    <main id="main-content" class="page-content" tabindex="-1">
       <div class="wrapper">
         {{ content }}
       </div>
-    </div>
+    </main>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>&uarr; Top</button>
 
     {% include comments.html %}
     {% include footer.html %}
 
     {% include new-site-banner.html %}
+
+    <script defer src="{{ '/assets/js/site-enhancements.js' | prepend: site.baseurl }}"></script>
+    <script defer src="{{ '/assets/js/lab-visuals.js' | prepend: site.baseurl }}"></script>
+    {% if page.contact_page %}
+    <script defer src="{{ '/assets/js/contact-protect.js' | prepend: site.baseurl }}"></script>
+    {% endif %}
 
   </body>
 

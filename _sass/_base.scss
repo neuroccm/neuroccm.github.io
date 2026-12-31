@@ -1,4 +1,76 @@
 /**
+ * Vintage academic color tokens & color-scheme support
+ */
+:root {
+    color-scheme: light dark;
+    --bg-color: #{$background-color};
+    --surface-color: #ffffff;
+    --surface-muted: #e8e8e8;
+    --text-color: #{$text-color};
+    --muted-color: #595959;
+    --brand-color: #{$brand-color};
+    --brand-hover: #{darken($brand-color, 12%)};
+    --brand-visited: #{darken($brand-color, 15%)};
+    --border-color: #d0d0d0;
+    --code-bg: #eef;
+    --bulletin-bg: #faf5e8;
+    --bulletin-border: #9a6b00;
+    --bulletin-badge-bg: #0f2a44;
+    --bulletin-badge-text: #ffffff;
+    --error-color: #b3261e;
+    --error-bg: #fce8e6;
+    --valid-color: #18794e;
+    accent-color: var(--brand-color);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-color: #17191d;
+        --surface-color: #20232a;
+        --surface-muted: #272b33;
+        --text-color: #e6e8ec;
+        --muted-color: #a8aeb8;
+        --brand-color: #6bb0ff;
+        --brand-hover: #90c5ff;
+        --brand-visited: #98a9ff;
+        --border-color: #363b45;
+        --code-bg: #252a33;
+        --bulletin-bg: #292418;
+        --bulletin-border: #d9a441;
+        --bulletin-badge-bg: #6bb0ff;
+        --bulletin-badge-text: #0f1722;
+        --error-color: #ff8a80;
+        --error-bg: #3b1c1c;
+        --valid-color: #69d19c;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #17191d;
+    --surface-color: #20232a;
+    --surface-muted: #272b33;
+    --text-color: #e6e8ec;
+    --muted-color: #a8aeb8;
+    --brand-color: #6bb0ff;
+    --brand-hover: #90c5ff;
+    --brand-visited: #98a9ff;
+    --border-color: #363b45;
+    --code-bg: #252a33;
+    --bulletin-bg: #292418;
+    --bulletin-border: #d9a441;
+    --bulletin-badge-bg: #6bb0ff;
+    --bulletin-badge-text: #0f1722;
+    --error-color: #ff8a80;
+    --error-bg: #3b1c1c;
+    --valid-color: #69d19c;
+}
+
+/**
  * Reset some basic elements
  */
 body, h1, h2, h3, h4, h5, h6,
@@ -8,15 +80,13 @@ dl, dd, ol, ul, figure {
     padding: 0;
 }
 
-
-
 /**
  * Basic styling
  */
 body {
     font: $base-font-weight #{$base-font-size}/#{$base-line-height} $base-font-family;
-    color: $text-color;
-    background-color: $background-color;
+    color: var(--text-color);
+    background-color: var(--bg-color);
     -webkit-text-size-adjust: 100%;
     -webkit-font-feature-settings: "kern" 1;
     -moz-font-feature-settings: "kern" 1;
@@ -24,8 +94,6 @@ body {
     font-feature-settings: "kern" 1;
     font-kerning: normal;
 }
-
-
 
 /**
  * Set `margin-bottom` to maintain vertical rhythm
@@ -37,17 +105,20 @@ ul, ol, dl, figure,
     margin-bottom: $spacing-unit / 2;
 }
 
-
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: $spacing-unit * 0.75 0;
+}
 
 /**
  * Images
  */
 img {
     max-width: 100%;
+    height: auto;
     vertical-align: middle;
 }
-
-
 
 /**
  * Figures
@@ -58,9 +129,8 @@ figure > img {
 
 figcaption {
     font-size: $small-font-size;
+    color: var(--muted-color);
 }
-
-
 
 /**
  * Lists
@@ -72,49 +142,53 @@ ul, ol {
 li {
     > ul,
     > ol {
-         margin-bottom: 0;
+        margin-bottom: 0;
     }
 }
-
-
 
 /**
  * Headings
  */
 h1, h2, h3, h4, h5, h6 {
-    font-weight: $base-font-weight;
+    font-weight: 500;
+    color: var(--text-color);
 }
-
-
 
 /**
  * Links
  */
 a {
-    color: $brand-color;
+    color: var(--brand-color);
     text-decoration: none;
 
     &:visited {
-        color: darken($brand-color, 15%);
+        color: var(--brand-visited);
     }
 
     &:hover {
-        color: $text-color;
+        color: var(--text-color);
         text-decoration: underline;
     }
 }
 
-
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
 
 /**
  * Blockquotes
  */
 blockquote {
-    color: $grey-color;
-    border-left: 4px solid $grey-color-light;
-    padding-left: $spacing-unit / 2;
-    font-size: 18px;
-    letter-spacing: -1px;
+    color: var(--muted-color);
+    border-left: 4px solid var(--border-color);
+    padding: 0.4rem 0 0.4rem ($spacing-unit / 2);
+    font-size: 16.5px;
     font-style: italic;
 
     > :last-child {
@@ -122,17 +196,16 @@ blockquote {
     }
 }
 
-
-
 /**
  * Code formatting
  */
 pre,
 code {
     font-size: 15px;
-    border: 1px solid $grey-color-light;
+    border: 1px solid var(--border-color);
     border-radius: 3px;
-    background-color: #eef;
+    background-color: var(--code-bg);
+    color: var(--text-color);
 }
 
 code {
@@ -149,8 +222,6 @@ pre {
         padding-left: 0;
     }
 }
-
-
 
 /**
  * Wrapper
@@ -172,13 +243,10 @@ pre {
     }
 }
 
-
-
 /**
  * Clearfix
  */
 %clearfix {
-
     &:after {
         content: "";
         display: table;
@@ -186,13 +254,10 @@ pre {
     }
 }
 
-
-
 /**
  * Icons
  */
 .icon {
-
     > svg {
         display: inline-block;
         width: 16px;
@@ -200,7 +265,41 @@ pre {
         vertical-align: middle;
 
         path {
-            fill: $grey-color;
+            fill: var(--muted-color);
         }
     }
+}
+
+/**
+ * Accessibility utilities
+ */
+.visually-hidden {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    position: fixed !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.5rem 0.9rem !important;
+    background-color: var(--brand-color);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
 }

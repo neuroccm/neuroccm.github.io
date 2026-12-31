@@ -4,9 +4,7 @@ layout: default
 <article class="post">
 
   <header class="post-header">
-    <b>
-    <h1 class="post-title">{{ page.title }}</h1>
-    </b>
+    <h1 class="post-title">{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</h1>
   </header>
 
   <div class="post-content">
